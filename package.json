@@ -1,0 +1,43 @@
+{
+  "name": "insightclip-demo",
+  "version": "1.0.0",
+  "description": "InsightClip portfolio demo: sample news editing and browser-based A4 PDF printing",
+  "main": "index.js",
+  "scripts": {
+    "test": "node tests/run.mjs",
+    "check": "tsc --noEmit",
+    "build": "next build --webpack",
+    "dev": "next dev --webpack --hostname 0.0.0.0",
+    "start": "next start --hostname 0.0.0.0",
+    "test:extract": "tsx --test tests/extraction.test.ts",
+    "test:extraction-ui": "node tests/extraction-ui.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@mozilla/readability": "^0.6.0",
+    "cheerio": "^1.2.0",
+    "fast-xml-parser": "^5.12.1",
+    "jsdom": "26.1.0",
+    "lucide-react": "^1.94.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "playwright": "^1.66.1",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}
