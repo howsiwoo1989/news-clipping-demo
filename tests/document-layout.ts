@@ -1,3 +1,7 @@
+import os from 'node:os';
+import path from 'node:path';
+import fs from 'node:fs';
+const artifacts=path.join(os.tmpdir(),'insightclip-newsroom-review');fs.mkdirSync(artifacts,{recursive:true});
 ﻿import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 import {documentHtml} from '../lib/document';
@@ -21,9 +25,9 @@ try {
  assert.equal(await page.locator('.content').evaluateAll(nodes=>nodes.every(n=>n.scrollHeight<=n.clientHeight+1)),true);
  const pageCount=await page.locator('.page').count();
  await page.emulateMedia({media:'print'});
- const pdf=await page.pdf({path:'test-results/updated-clipping.pdf',preferCSSPageSize:true,printBackground:true});
+ const pdf=await page.pdf({path:path.join(artifacts,'updated-clipping.pdf'),preferCSSPageSize:true,printBackground:true});
  assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length,pageCount);
  await page.emulateMedia({media:'screen'});
- await page.locator('.page').first().screenshot({path:'test-results/updated-clipping.png'});
+ await page.locator('.page').first().screenshot({path:path.join(artifacts,'updated-clipping.png')});
  console.log('PASS: all default keywords, byline removal, multi-page content, single header/title, no overflow');
 }finally{await browser.close()}

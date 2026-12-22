@@ -1,6 +1,9 @@
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+const artifacts=path.join(os.tmpdir(),'insightclip-newsroom-review');fs.mkdirSync(artifacts,{recursive:true});
 import {installPrintSpy,capturePrint,closePrint,savePrintArtifact} from './print-helper.mjs';
 
 const base=process.env.TEST_URL||'http://localhost:3000';
@@ -12,7 +15,7 @@ try{
  page.on('request',r=>{if(r.url().includes('/api/pdf'))pdfRequests.push(r.url())});
  await page.goto(base);
  assert.equal(await page.locator('.primary.download').isDisabled(),false);
- await page.getByRole('button',{name:'샘플 모드',exact:true}).click();
+ if(await page.locator('[aria-controls=sample-filters]').getAttribute('aria-expanded')==='false')await page.getByRole('button',{name:'샘플 필터'}).click();
  await page.getByRole('button',{name:'데모 프리셋 불러오기',exact:true}).click();
  await page.locator('.article-card').first().waitFor();
  await page.getByLabel('발행일',{exact:true}).fill('2026-12-19');
@@ -30,12 +33,12 @@ try{
  assert.equal(await printed.frame.locator('.page').first().evaluate(el=>getComputedStyle(el).printColorAdjust),'exact');
  assert.equal(await printed.frame.locator('h2').first().evaluate(el=>getComputedStyle(el).breakAfter),'avoid');
  await page.emulateMedia({media:'screen'});
- fs.mkdirSync('test-results',{recursive:true});
- await savePrintArtifact(browser,printed.frame,'test-results/browser-print.pdf');
+
+ await savePrintArtifact(browser,printed.frame,path.join(artifacts,'browser-print.pdf'));
  await closePrint(page,printed.frame,printed.previousTitle);
  // Closing/cancelling printing must permit a new print with the latest content,
  // including when the visual preview has been collapsed.
- await page.getByRole('button',{name:'미리보기 접기',exact:true}).click();
+ await page.setViewportSize({width:390,height:844});await page.getByRole('tab',{name:/편집/}).click();
  await page.getByLabel('표시된 기사 전체 선택').check();
  await page.getByLabel('표시된 기사 전체 선택').uncheck();
  await page.locator('.article-check').first().check();

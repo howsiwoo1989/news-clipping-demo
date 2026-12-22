@@ -8,5 +8,5 @@ try{
  await run(['--import','tsx','--test','tests/byline.test.ts','tests/matching.test.ts','tests/extraction.test.ts','tests/demo-api.test.ts']);
  await run(['--import','tsx','tests/document-layout.ts']);
  await run(['--import','tsx','tests/document-fonts.ts']);
- for(const file of ['initial-state','integration','browser-print'])await run(['tests/'+file+'.mjs']);
+ for(const file of ['initial-state','integration','browser-print','newsroom'])await run(['tests/'+file+'.mjs']);
 }finally{server.kill();await new Promise(resolve=>server.exitCode!==null?resolve():server.once('exit',resolve))}
