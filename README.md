@@ -1,5 +1,9 @@
 # InsightClip
 
+![InsightClip BRIEFING STUDIO](docs/images/briefing-studio.png)
+
+Live Demo: https://news-clipping-demo.vercel.app
+
 반복적인 산업 뉴스 정리와 문서 편집을 줄이는 뉴스 클리핑 포트폴리오 데모입니다. 로그인이나 수집 대기 없이 가상 기사 4건으로 선택 → 편집 → A4 미리보기 → PDF 저장을 체험할 수 있습니다.
 
 ## 해결하려는 문제
