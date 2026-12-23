@@ -1,19 +1,20 @@
 # InsightClip
 
-![InsightClip BRIEFING STUDIO](docs/images/briefing-studio.png)
+[Live Demo](https://news-clipping-demo.vercel.app) · [제품 기획서: docs/PRD.md](docs/PRD.md)
 
-Live Demo: https://news-clipping-demo.vercel.app
+![InsightClip BRIEFING STUDIO](docs/images/briefing-studio.png)
 
 반복적인 산업 뉴스 정리와 문서 편집을 줄이는 뉴스 클리핑 포트폴리오 데모입니다. 로그인이나 수집 대기 없이 가상 기사 4건으로 선택 → 편집 → A4 미리보기 → PDF 저장을 체험할 수 있습니다.
 
 ## 해결하려는 문제
 
-비개발자가 매일 기사 검색, 중복 확인, 본문 복사, 문서 양식 맞추기에 쓰는 60분 이상의 반복 업무를 10분 이내로 줄이는 것이 목표입니다. 기사 선택, 순서 변경, 제목·부제·본문 편집과 발행일 설정을 한 화면에 모았습니다. 이 시간은 문제 정의와 목표이며 공개 데모의 측정 성과를 뜻하지 않습니다.
+비개발자가 매일 기사 검색, 중복 확인, 본문 복사, 문서 양식 맞추기에 쓰는 60분 이상의 반복 업무를 10분 이내로 줄이는 것이 목표입니다. 기사 선택, 순서 변경, 제목·부제·본문 편집과 발행일 설정을 한 화면에 모았습니다. 이 수치는 문제 정의 및 목표치(실측 아님)이며 공개 데모의 측정 성과를 뜻하지 않습니다.
 
 ## 핵심 기술 결정
 
 - Next.js App Router, React, TypeScript, Tailwind CSS로 편집기와 문서 미리보기를 구성했습니다.
-- 원본 양식 100% 유지를 목표로 PDF 전용 재조판 대신 브라우저의 `window.print()`를 사용합니다. 미리보기와 인쇄가 같은 문서 HTML과 CSS를 공유합니다. 공개본은 로고와 헤더 문구만 가상 브랜드로 교체했습니다.
+- BRIEFING STUDIO는 좌측 편집 패널과 우측 A4 미리보기의 2단 화면입니다. 화면 폭 850px 이하에서는 편집/미리보기 탭으로 전환합니다. 상단 툴바에서 발행일 설정과 인쇄/PDF 출력을 실행합니다.
+- 브라우저의 `window.print()`를 사용하며 미리보기와 인쇄가 같은 문서 HTML과 CSS를 공유합니다. PDF 저장은 사용자가 브라우저 인쇄 창에서 선택합니다.
 - A4 규격, 여백, 테두리, 맑은 고딕·돋움 및 영문 Times New Roman 폰트 규칙을 유지합니다. 긴 기사는 실제 렌더링 높이를 측정해 문단과 페이지를 나눕니다.
 - 기사 텍스트는 HTML 이스케이프 처리하고 편집 내용은 브라우저 localStorage에 저장합니다.
 - `/api/collect`는 가상 매체·키워드 필터링만 수행합니다. 기존 `live` 요청도 샘플로 처리하며 외부 매체로 요청하지 않습니다. `lib/server`의 추출 모듈은 과거 기술 구현을 설명하는 비연결 코드이며 공개 API에서 호출하지 않습니다.
@@ -41,4 +42,4 @@ npm run build
 npm start
 ```
 
-`npm test`는 별도 로컬 테스트 서버를 시작하고 종료합니다. 초기 샘플, 편집, 필터, 재접속 복원, 긴 본문 분할, A4 PDF와 인쇄 호출을 검사합니다. PDF·스크린샷은 `test-results/`에 생성되며 저장소에서 제외됩니다. 배포 방법은 [DEPLOYMENT.md](DEPLOYMENT.md)를 참고하세요.
+`npm test`는 별도 로컬 테스트 서버를 시작하고 종료합니다. 초기 샘플, 편집, 필터, 재접속 복원, 긴 본문 분할, A4 PDF와 인쇄 호출을 검사합니다. 검증용 PDF·스크린샷은 테스트별로 `test-results/` 또는 운영체제 임시 디렉터리에 생성되며 저장소에 포함하지 않습니다. 배포 방법은 [DEPLOYMENT.md](DEPLOYMENT.md)를 참고하세요.
