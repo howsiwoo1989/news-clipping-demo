@@ -9,6 +9,7 @@ const base=process.env.TEST_URL||'http://localhost:3000';
 const browser=await chromium.launch();
 try{
  const page=await browser.newPage({viewport:{width:1440,height:1100}});await installPrintSpy(page);const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(base);await page.locator('.studio-brand').waitFor();await page.locator('.article-card').first().waitFor();assert.equal(await page.locator('.article-card').count(),4);
+ await page.frameLocator('.preview-frame').locator('.page').first().waitFor();
  const frame=page.frames().find(f=>f!==page.mainFrame());await frame.waitForFunction('window.__ready === true');
  const layout=await frame.evaluate(()=>({pages:document.querySelectorAll('.page').length,overflow:[...document.querySelectorAll('.content')].some(c=>c.scrollHeight>c.clientHeight+1),text:document.body.innerText}));assert.ok(layout.pages>=1&&layout.pages<=4,JSON.stringify(layout));assert.equal(layout.overflow,false);assert.ok(layout.text.includes('Daily Industry')&&layout.text.includes('News Clipping'));
  await page.locator('.article-actions button').filter({hasText:'편집'}).first().click();const title=page.getByRole('dialog').locator('input').first();await title.fill('편집 검증 <script> & 안전한 제목');await page.getByRole('button',{name:'편집 완료'}).click();assert.ok(await page.getByRole('button',{name:'편집 검증 <script> & 안전한 제목',exact:true}).isVisible());
